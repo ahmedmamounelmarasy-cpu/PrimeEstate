@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Estate | العقارات الفاخرة</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-gold">Prime</span>Estate
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#properties" class="nav-link">العقارات</a></li>
+                    <li><a href="#about" class="nav-link">من نحن</a></li>
+                    <li><a href="#agents" class="nav-link">الوسطاء</a></li>
+                    <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn-icon" id="favoritesBtn">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="favoritesCount">0</span>
+                    </button>
+                    <a href="#properties" class="btn-primary">ابدأ الآن</a>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg">
+            <div class="hero-bg-video"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    ابحث عن <span class="gold-text">عقار أحلامك</span>
+                </h1>
+                <p class="hero-subtitle">
+                    نقدم لك أفضل العقارات الفاخرة في أرقى المواقع
+                </p>
+                <div class="hero-cta">
+                    <a href="#properties" class="btn-gold">تصفح العقارات</a>
+                    <a href="#contact" class="btn-outline">تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section id="properties" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">عقارات <span class="gold-text">مميزة</span></h2>
+                <p class="section-subtitle">اكتشف مجموعتنا المختارة من العقارات الفاخرة</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label><i class="fas fa-search"></i> بحث</label>
+                    <input type="text" id="searchInput" placeholder="ابحث عن اسم أو موقع...">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-map-marker-alt"></i> المدينة</label>
+                    <select id="cityFilter">
+                        <option value="">جميع المدن</option>
+                        <option value="cairo">القاهرة</option>
+                        <option value="giza">الجيزة</option>
+                        <option value="alexandria">الإسكندرية</option>
+                        <option value="north_coast">الساحل الشمالي</option>
+                        <option value="sharm">شرم الشيخ</option>
+                        <option value="hurghada">الغردقة</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-building"></i> النوع</label>
+                    <select id="typeFilter">
+                        <option value="">جميع الأنواع</option>
+                        <option value="apartment">شقة</option>
+                        <option value="villa">فيلا</option>
+                        <option value="penthouse">بنتهاوس</option>
+                        <option value="office">مكتب</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-money-bill"></i> السعر</label>
+                    <select id="priceFilter">
+                        <option value="">جميع الأسعار</option>
+                        <option value="0-1000000">حتى 1,000,000 جنيه</option>
+                        <option value="1000000-3000000">1,000,000 - 3,000,000 جنيه</option>
+                        <option value="3000000-5000000">3,000,000 - 5,000,000 جنيه</option>
+                        <option value="5000000-10000000">5,000,000 - 10,000,000 جنيه</option>
+                        <option value="10000000+">أكثر من 10,000,000 جنيه</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-bed"></i> الغرف</label>
+                    <select id="bedroomFilter">
+                        <option value="">جميع الأعداد</option>
+                        <option value="1">1 غرفة</option>
+                        <option value="2">2 غرف</option>
+                        <option value="3">3 غرف</option>
+                        <option value="4">4+ غرف</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="properties-grid" id="propertiesGrid">
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لماذا <span class="gold-text">نحن</span>؟</h2>
+                <p class="section-subtitle">نقدم لك تجربة عقارية استثنائية</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-location"></i>
+                    </div>
+                    <h3>بحث متقدم</h3>
+                    <p>ابحث بسهولة عن عقارك المثالي باستخدام فلترة دقيقة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>مقارنة العقارات</h3>
+                    <p>قارن بين العقارات بسهولة لتختار الأفضل</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>المفضلة</h3>
+                    <p>احفظ عقاراتك المفضلة للرجوع إليها لاحقاً</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>خرائط تفاعلية</h3>
+                    <p>استكشف المواقع بدقة على الخرائط</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>حاسبة الرهن العقاري</h3>
+                    <p>احسب أقساطك الشهرية بسهولة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم 24/7</h3>
+                    <p>فريقنا جاهز لمساعدتك في أي وقت</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-content">
+                    <h2 class="section-title">من <span class="gold-text">نحن</span></h2>
+                    <p>
+                        Prime Estate هي شركة رائدة في مجال العقارات في مصر، 
+                        نقدم لعملائنا أفضل العقارات في أرقى المناطق من القاهرة إلى الجيزة والإسكندرية والساحل الشمالي.
+                    </p>
+                    <p>
+                        منذ تأسيسنا، نلتزم بتقديم خدمة متميزة ومحترفة، 
+                        مع التركيز على رضا العملاء وتحقيق أحلامهم العقارية داخل مصر.
+                    </p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">عقار</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-label">عميل سعيد</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">10+</div>
+                        <div class="stat-label">مدينة مصرية</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">سنة خبرة</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="img-placeholder about-img"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="agents" class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">فريق <span class="gold-text">العمل</span></h2>
+                <p class="section-subtitle">تعرف على فريق المحترفين لدينا</p>
+            </div>
+            <div class="agents-grid" id="agentsGrid">
+            </div>
+        </div>
+    </section>
+
+    <section id="mortgage" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">حاسبة <span class="gold-text">الرهن العقاري</span></h2>
+                <p class="section-subtitle">احسب أقساطك الشهرية بسهولة</p>
+            </div>
+            <div class="calculator-wrapper">
+                <div class="calculator">
+                    <div class="calc-group">
+                        <label>سعر العقار (جنيه)</label>
+                        <input type="range" id="propertyPrice" min="500000" max="20000000" value="3000000">
+                        <div class="calc-value"><span id="priceValue">3,000,000</span> جنيه</div>
+                    </div>
+                    <div class="calc-group">
+                        <label>الدفع الأول (%)</label>
+                        <input type="range" id="downPayment" min="10" max="100" value="20">
+                        <div class="calc-value"><span id="downValue">20</span>%</div>
+                    </div>
+                    <div class="calc-group">
+                        <label>فترة السداد (سنوات)</label>
+                        <input type="range" id="loanTerm" min="5" max="30" value="20">
+                        <div class="calc-value"><span id="termValue">20</span> سنة</div>
+                    </div>
+                    <div class="calc-group">
+                        <label>فائدة السنة (%)</label>
+                        <input type="range" id="interestRate" min="1" max="15" value="5">
+                        <div class="calc-value"><span id="rateValue">5</span>%</div>
+                    </div>
+                    <div class="calc-result">
+                        <div class="result-label">القسط الشهري</div>
+                        <div class="result-value">$ <span id="monthlyPayment">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">تواصل <span class="gold-text">معنا</span></h2>
+                <p class="section-subtitle">نحن هنا لمساعدتك في أي وقت</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>العنوان</h4>
+                        <p>شارع الهرم، الجيزة، مصر</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>الهاتف</h4>
+                        <p>+20 10 1234 5678</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>البريد الإلكتروني</h4>
+                        <p>info@primeestate.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>ساعات العمل</h4>
+                        <p>الأحد - الخميس: 9 ص - 6 م</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="الاسم الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="البريد الإلكتروني" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="رقم الهاتف" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="5" placeholder="رسالتك..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-gold btn-full">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo footer-logo">
+                        <span class="logo-gold">Prime</span>Estate
+                    </div>
+                    <p>شركة رائدة في مجال العقارات الفاخرة، نقدم لعملائنا أفضل العقارات في أرقى المواقع.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#properties">العقارات</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#agents">الوسطاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#">بيع عقار</a></li>
+                        <li><a href="#">شراء عقار</a></li>
+                        <li><a href="#">تأجير عقار</a></li>
+                        <li><a href="#">استشارات عقارية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>النشرة البريدية</h4>
+                    <p>اشترك في النشرة البريدية لتلقي آخر العروض</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Prime Estate. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
